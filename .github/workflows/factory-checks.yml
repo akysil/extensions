@@ -1,0 +1,78 @@
+# Written by the open-source factory (npm run review / verify): never part of a PR.
+name: factory-checks
+on:
+  push:
+    branches: ['factory-checks/**']
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      FC_BASE: f50b00984598cb6a784910f6245cabc5e1ef020a
+      FC_BASE_BRANCH: "main"
+      FC_BODY: "IyMgRGVzY3JpcHRpb24KCkZpeGVzICMzNTM2NQoKVGhlIHNlYXJjaCBwcm94eSByZXR1cm5zIGFuIEhUTUwgYXV0aG9yaXphdGlvbiBlcnJvciwgd2hpY2ggY2F1c2VzIEpTT04gcGFyc2luZyB0byBmYWlsLiBQYWNrYWdlIHNlYXJjaCBub3cgcmV0dXJucyBuYW1lcywgZGVzY3JpcHRpb25zLCBhdXRob3JzIGFuZCBsaW5rcyBhZ2FpbiwgaW5jbHVkaW5nIHJlc3VsdHMgb24gc3Vic2VxdWVudCBwYWdlcy4KCiMjIyBBcHByb2FjaAoKVGhlIGRpcmVjdCBzZWFyY2ggQVBJIGFsc28gcmVxdWlyZXMgYXV0aG9yaXphdGlvbi4gVGhlIGV4dGVuc2lvbiBub3cgcmVhZHMgcGFja2FnZSByZXN1bHRzIGFuZCBwYWdpbmF0aW9uIGZyb20gdGhlIHB1YmxpYyBTd2lmdCBQYWNrYWdlIEluZGV4IHNlYXJjaCBwYWdlIGFuZCBtYXBzIHRoZW0gdG8gdGhlIGV4aXN0aW5nIHBhY2thZ2UgbW9kZWwuCgpTZWFyY2ggdmFsaWRhdGVzIHRoZSByZXN1bHRzIGNvbnRhaW5lciBhbmQgcGFja2FnZSBsaXN0IGJlZm9yZSBhY2NlcHRpbmcgYW4gZW1wdHkgcmVzdWx0LiBJdCByZXNvbHZlcyBwYWNrYWdlIGxpbmtzIGFnYWluc3QgU3dpZnQgUGFja2FnZSBJbmRleCwgc2tpcHMgaW52YWxpZCBvciBvZmYtc2l0ZSBsaW5rcyBhbmQgYnVpbGRzIHRoZSBwYWNrYWdlIGFuZCBhdXRob3IgVVJMcyBmcm9tIHRoZSB2YWxpZGF0ZWQgb3duZXIgYW5kIHJlcG9zaXRvcnkgbmFtZXMuIFVuZXhwZWN0ZWQgcGFnZXMgcHJvZHVjZSBhIGRlc2NyaXB0aXZlIHNlYXJjaCBlcnJvci4KCiMjIyBUZXN0aW5nCgpUaGUgbG9jYWwgbWFjT1MgaW5zdGFsbCwgZGlzdHJpYnV0aW9uIGJ1aWxkIGFuZCBUeXBlU2NyaXB0IGNoZWNrcyBwYXNzZWQuIEEgaGVhZGxlc3MgZGlzdHJpYnV0aW9uLWJ1aWxkIHRlc3QgYWdhaW5zdCB0aGUgbGl2ZSBzZXJ2aWNlIHJlcHJvZHVjZWQgdGhlIEpTT04gZXJyb3IgYmVmb3JlIHRoZSBmaXggYW5kIHJldHVybmVkIDIwIHBhY2thZ2VzIG9uIHRoZSBmaXJzdCBwYWdlIGFuZCA0MCBhY3Jvc3MgdHdvIHBhZ2VzIGFmdGVyd2FyZC4gSXQgYWxzbyBjaGVja2VkIGEgc2luZ2xlIG1hdGNoLCBubyBtYXRjaGVzLCBtdWx0aXdvcmQgc2VhcmNoZXMsIGNsZWFyaW5nIGFuZCByZXBlYXRpbmcgYSBzZWFyY2gsIGFuZCBwYWNrYWdlIGxpbmtzLgoKQWRkaXRpb25hbCBoZWFkbGVzcyB0ZXN0cyB3aXRoIGxvY2FsIEhUVFAgcmVzcG9uc2VzIGNvdmVyZWQgbWFsZm9ybWVkIGFuZCBvZmYtc2l0ZSBsaW5rcywgcmVsYXRpdmUgYW5kIGFic29sdXRlIHBhY2thZ2UgVVJMcywgbWFpbnRlbmFuY2UgcGFnZXMsIGNoYW5nZWQgbWFya3VwLCBIVFRQIDQyOSBhbmQgNTAzIGVycm9ycywgSFRNTCBlbnRpdGllcywgc3BlY2lhbCBjaGFyYWN0ZXJzIGluIHF1ZXJpZXMsIG1pc3Npbmcgc3VtbWFyaWVzIGFuZCByZXF1ZXN0IGNhbmNlbGxhdGlvbi4KClRoZSBMaW51eCBidWlsZCBjaGVjayBmYWlsZWQgdHdpY2UgYmVmb3JlIGNvbXBpbGF0aW9uIHdpdGggYEV4ZWMgZm9ybWF0IGVycm9yYC4gVGhlIGV4aXN0aW5nIGBAcmF5Y2FzdC9hcGlgIDEuMzguMCBsYXVuY2hlciBzZWxlY3RzIGEgbWFjT1MgTWFjaC1PIGV4ZWN1dGFibGUgb24gTGludXguIFRoZSBidWlsZCBjb21tYW5kIGFuZCBsb2NrZWQgUmF5Y2FzdCBkZXBlbmRlbmN5IGFyZSB1bmNoYW5nZWQgZnJvbSB0aGUgYmFzZSBjb21taXQuCgpOYXRpdmUgUmF5Y2FzdCB0ZXN0aW5nIHdhcyBub3QgcGVyZm9ybWVkLgoKIyMjIEtub3duIGxpbWl0YXRpb25zCgotIFNlYXJjaCBkZXBlbmRzIG9uIFN3aWZ0IFBhY2thZ2UgSW5kZXgncyBwdWJsaWMgcGFnZSBtYXJrdXAuIENoYW5nZXMgaW5zaWRlIGFuIG90aGVyd2lzZSByZWNvZ25pemVkIHBhY2thZ2UgbGlzdCBjb3VsZCBzdGlsbCBhZmZlY3QgcmVzdWx0IGV4dHJhY3Rpb24uCi0gVGhlIGZpcnN0IHBhcmFncmFwaCBzdXBwbGllcyB0aGUgcGFja2FnZSBkZXNjcmlwdGlvbi4gQSBmdXR1cmUgY2hhbmdlIGFkZGluZyBhbm90aGVyIHBhcmFncmFwaCB0byBwYWNrYWdlcyB3aXRob3V0IHN1bW1hcmllcyBjb3VsZCBhZmZlY3QgdGhhdCBmaWVsZC4KCiMjIFNjcmVlbmNhc3QKCk4vQTogVGhpcyByZXN0b3JlcyB0aGUgZXhpc3Rpbmcgc2VhcmNoIGNvbW1hbmQgd2l0aG91dCBjaGFuZ2luZyBpdHMgaW50ZXJmYWNlLgoKIyMgQ2hlY2tsaXN0CgotIFsgXSBJIHJlYWQgdGhlIFtleHRlbnNpb24gZ3VpZGVsaW5lc10oaHR0cHM6Ly9kZXZlbG9wZXJzLnJheWNhc3QuY29tL2Jhc2ljcy9wcmVwYXJlLWFuLWV4dGVuc2lvbi1mb3Itc3RvcmUpCi0gWyBdIEkgcmVhZCB0aGUgW2RvY3VtZW50YXRpb24gYWJvdXQgcHVibGlzaGluZ10oaHR0cHM6Ly9kZXZlbG9wZXJzLnJheWNhc3QuY29tL2Jhc2ljcy9wdWJsaXNoLWFuLWV4dGVuc2lvbikKLSBbIF0gSSByYW4gYG5wbSBydW4gYnVpbGRgIGFuZCBbdGVzdGVkIHRoaXMgZGlzdHJpYnV0aW9uIGJ1aWxkIGluIFJheWNhc3RdKGh0dHBzOi8vZGV2ZWxvcGVycy5yYXljYXN0LmNvbS9iYXNpY3MvcHJlcGFyZS1hbi1leHRlbnNpb24tZm9yLXN0b3JlI21ldGFkYXRhLWFuZC1jb25maWd1cmF0aW9uKQotIFt4XSBJIGNoZWNrZWQgdGhhdCBmaWxlcyBpbiB0aGUgYGFzc2V0c2AgZm9sZGVyIGFyZSB1c2VkIGJ5IHRoZSBleHRlbnNpb24gaXRzZWxmCi0gW3hdIEkgY2hlY2tlZCB0aGF0IGFzc2V0cyB1c2VkIGluIHRoZSBgUkVBRE1FYCBhcmUgbG9jYXRlZCBvdXRzaWRlIHRoZSBtZXRhZGF0YSBmb2xkZXIgaWYgdGhleSB3ZXJlIG5vdCBnZW5lcmF0ZWQgd2l0aCBvdXIgW21ldGFkYXRhIHRvb2xdKGh0dHBzOi8vZGV2ZWxvcGVycy5yYXljYXN0LmNvbS9iYXNpY3MvcHJlcGFyZS1hbi1leHRlbnNpb24tZm9yLXN0b3JlI2hvdy10by11c2UtaXQp"
+      NX_DAEMON: 'false'
+    steps:
+      - name: machine
+        run: df -h / || true; nproc; free -g || true
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+      - name: the tree to verify
+        run: |
+          git checkout --detach HEAD^
+          git update-ref "refs/remotes/origin/$FC_BASE_BRANCH" "$FC_BASE"
+          git symbolic-ref refs/remotes/origin/HEAD "refs/remotes/origin/$FC_BASE_BRANCH"
+          echo "tree $(git rev-parse 'HEAD^{tree}') on $(git merge-base HEAD "origin/$FC_BASE_BRANCH")"
+          mkdir -p "$RUNNER_TEMP/fc/res"
+          if [ -n "$FC_BODY" ]; then echo "$FC_BODY" | base64 -d > "$RUNNER_TEMP/fc/pr-body.md"; echo "PR_BODY_FILE=$RUNNER_TEMP/fc/pr-body.md" >> "$GITHUB_ENV"; fi
+          cat > "$RUNNER_TEMP/fc/run.sh" <<'FACTORY_EOF'
+          i=$1
+          r="$RUNNER_TEMP/fc/res"
+          echo "$FC_NAME" | base64 -d > "$r/$i.name"
+          echo "$FC_CMD" | base64 -d > "$RUNNER_TEMP/fc/cmd-$i.sh"
+          echo "$ $(cat "$RUNNER_TEMP/fc/cmd-$i.sh")"
+          s=$(date +%s)
+          bash "$RUNNER_TEMP/fc/cmd-$i.sh" 2>&1 | tee "$r/$i.out"
+          c=${PIPESTATUS[0]}
+          echo "$c" > "$r/$i.code"
+          if [ "$c" -ne 0 ]; then
+            echo "::warning::$(cat "$r/$i.name") failed (exit $c); running it once more"
+            bash "$RUNNER_TEMP/fc/cmd-$i.sh" 2>&1 | tee "$r/$i.rerun.out"
+            echo "${PIPESTATUS[0]}" > "$r/$i.rerun.code"
+          fi
+          echo $(( $(date +%s) - s )) > "$r/$i.seconds"
+          exit 0
+          FACTORY_EOF
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26.12.1"
+      - name: package managers
+        run: corepack enable || true
+      - name: "check 1: install"
+        if: ${{ !cancelled() }}
+        timeout-minutes: 185
+        env:
+          FC_NAME: aW5zdGFsbA==
+          FC_CMD: Z2l0IGRpZmYgLS1uYW1lLW9ubHkgLS1kaWZmLWZpbHRlcj1kIG9yaWdpbi9IRUFELi4uSEVBRCAtLSAnZXh0ZW5zaW9ucy8qJyB8IGN1dCAtZC8gLWYxLTIgfCBzb3J0IC11IHwgd2hpbGUgcmVhZCAtciBkOyBkbyBpZiBbIC1mICIkZC9wYWNrYWdlLmpzb24iIF07IHRoZW4gKGNkICIkZCIgJiYgbnBtIGNpKSB8fCBleGl0IDE7IGZpOyBkb25l
+        run: bash "$RUNNER_TEMP/fc/run.sh" 0
+      - name: "check 2: build"
+        if: ${{ !cancelled() }}
+        timeout-minutes: 185
+        env:
+          FC_NAME: YnVpbGQ=
+          FC_CMD: Z2l0IGRpZmYgLS1uYW1lLW9ubHkgLS1kaWZmLWZpbHRlcj1kIG9yaWdpbi9IRUFELi4uSEVBRCAtLSAnZXh0ZW5zaW9ucy8qJyB8IGN1dCAtZC8gLWYxLTIgfCBzb3J0IC11IHwgd2hpbGUgcmVhZCAtciBkOyBkbyBpZiBbIC1mICIkZC9wYWNrYWdlLmpzb24iIF07IHRoZW4gKGNkICIkZCIgJiYgbnBtIHJ1biBidWlsZCkgfHwgZXhpdCAxOyBmaTsgZG9uZQ==
+        run: bash "$RUNNER_TEMP/fc/run.sh" 1
+      - name: results
+        if: always()
+        run: |
+          df -h / || true
+          cd "$RUNNER_TEMP/fc/res" && for f in *.out; do [ -f "$f" ] && tail -c 200000 "$f" > "$f.tail" && mv "$f.tail" "$f"; done; ls -la
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: factory-checks-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/fc/res
+          retention-days: 7
